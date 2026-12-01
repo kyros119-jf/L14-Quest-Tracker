@@ -3,27 +3,41 @@
     public class Quest
     {
         private string v;
+        private readonly List<Objective> objectives = new List<Objective>();
 
         public Quest(string v)
         {
             this.v = v;
         }
 
-        public bool IsCompleted { get; set; }
-
-        public void AddObjective(string v1, int v2)
+        public bool IsCompleted
         {
-            throw new NotImplementedException();
+            get
+            {
+                return objectives.All(o => o.CurrentAmount >= o.RequiredAmount);
+            }   
         }
 
-        public Objective GetObjective(string v)
+        public void AddObjective(string name, int requiredAmount)
         {
-            throw new NotImplementedException();
+            objectives.Add(new Objective(name, requiredAmount));
         }
 
-        public void ProgressObjective(string v1, int v2)
+        public Objective? GetObjective(string name)
         {
-            throw new NotImplementedException();
+            return objectives.FirstOrDefault(o => o.Name == name);
+        }
+
+        public void ProgressObjective(string name, int amount)
+
+        {
+            var objective = GetObjective(name);
+            if (objective == null)
+            {
+                throw new Exception($"Objective '{name}' not found.");
+            }
+            
+                    objective.AddProgress(amount);            
         }
     }
 }
