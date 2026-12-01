@@ -22,8 +22,14 @@ namespace TestProject
             var quest = CreateQuest();
             //Act
             quest.ProgressObjective("Kill Goblins", 5);
+            quest.TurnIn();
+
             //Assert
             Assert.True(quest.IsCompleted);
+
+            
+
+            
         }
 
         [Fact]
@@ -55,6 +61,7 @@ namespace TestProject
             //Act//Assert
             Assert.Throws<Exception>(() =>
                 quest.ProgressObjective("Kill Goblins", -1));
+              
         }
 
         private Quest CreateQuest()
@@ -62,6 +69,20 @@ namespace TestProject
             var quest = new Quest("Goblin Slayer");
             quest.AddObjective("Kill Goblins", 5);
             return quest;
+
+        }
+
+        [Fact]
+        public void Quest_Is_Not_Completed_Until_Turned_In()
+        {
+            var quest = new Quest("Goblin Slayer");
+            quest.AddObjective("Kill Goblins", 5);
+
+            quest.ProgressObjective("Kill Goblins", 5);
+
+            Assert.False(quest.IsCompleted);
+
+
         }
     }
 }

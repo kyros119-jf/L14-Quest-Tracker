@@ -5,6 +5,14 @@
         private string v;
         private readonly List<Objective> objectives = new List<Objective>();
 
+        private bool isTurnedIn;
+
+        public void TurnIn()
+        {
+          
+            isTurnedIn = true;
+        }
+
         public Quest(string v)
         {
             this.v = v;
@@ -14,7 +22,8 @@
         {
             get
             {
-                return objectives.All(o => o.CurrentAmount >= o.RequiredAmount);
+                return objectives.All(o => o.CurrentAmount >= o.RequiredAmount)&& isTurnedIn;
+
             }   
         }
 
