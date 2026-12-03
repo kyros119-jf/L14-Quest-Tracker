@@ -25,11 +25,7 @@ namespace TestProject
             quest.TurnIn();
 
             //Assert
-            Assert.True(quest.IsCompleted);
-
-            
-
-            
+            Assert.True(quest.IsCompleted);              
         }
 
         [Fact]
@@ -37,10 +33,16 @@ namespace TestProject
         {
             //Arrange
             var quest = CreateQuest();
-            //Act
-            quest.ProgressObjective("Kill Goblins", 10);
-            //Assert
-            Assert.Equal(5, quest.GetObjective("Kill Goblins").CurrentAmount);
+            quest.ProgressObjective("Kill Goblins", 3);
+
+            //Act and Assert
+
+            Assert.Throws<InvalidOperationException>(() =>
+                quest.ProgressObjective("Kill Goblins", 3));
+
+            // Assert
+            Assert.Equal(3, quest.GetObjective("Kill Goblins").CurrentAmount);
+
         }
 
         [Fact]
@@ -82,6 +84,17 @@ namespace TestProject
 
             Assert.False(quest.IsCompleted);
 
+
+        }
+
+        [Fact]
+        public void Progress_Throws_Exception_If_Too_Much()
+        {
+            var quest = new Quest("Goblin Slayer");
+            quest.AddObjective("Kill Goblins", 5);
+
+            Assert.Throws<InvalidOperationException>(() =>
+            quest.ProgressObjective("Kill Goblins", 6));
 
         }
     }

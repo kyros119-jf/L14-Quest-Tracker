@@ -4,7 +4,7 @@
     public class Objective
     {
         public string Name { get; set; }
-        public int RequiredAmount { get; set; } 
+        public int RequiredAmount { get; set; }
         public int CurrentAmount { get; private set; }
 
         public Objective(string name, int requiredAmount)
@@ -20,11 +20,16 @@
             {
                 throw new Exception("Amount cannot be negative.");
             }
-            CurrentAmount += amount;
-            if (CurrentAmount > RequiredAmount)
+
+
+            int remaining = RequiredAmount - CurrentAmount;
+
+            if (amount > remaining)
             {
-                CurrentAmount = RequiredAmount;
+                throw new InvalidOperationException("Progress exceeds required amount.");
             }
+
+            CurrentAmount += amount;
         }
-    }
+    }    
 }

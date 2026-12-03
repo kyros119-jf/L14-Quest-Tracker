@@ -46,7 +46,7 @@
                 throw new Exception($"Objective '{name}' not found.");
             }
             
-                    objective.AddProgress(amount);            
+                    objective.AddProgress(amount);               
         }
     }
 }
